@@ -9,8 +9,8 @@
 
 Ghi **trước** khi chạy `scripts/pp_sweep.py`, rồi commit và push ngay (lịch sử commit là bằng chứng thời điểm viết). Không sửa phần này sau khi có kết quả.
 
-- Tham số tôi nghĩ giảm công sửa nhiều nhất: score_thr
-- Vì sao (nhìn ảnh BEV tập A: box thừa nhiều hay box sót nhiều?): Box thừa nhiều
+- Tham số tôi nghĩ giảm công sửa nhiều nhất: score_thr.
+- Vì sao (nhìn ảnh BEV tập A: box thừa nhiều hay box sót nhiều?): Box thừa nhiều.
 
 ## 2. Tập A: sửa tay và tune
 
@@ -22,7 +22,7 @@ Ghi **trước** khi chạy `scripts/pp_sweep.py`, rồi commit và push ngay (l
 - Tham số đã đổi trong `best_config.json`: score_thr: 0.3, min_points: 0
 - Kết quả leave-one-out (dán các dòng `scripts/pp_sweep.py` in ra): 
 
-15 cấu hình × 3 frame:
+- 15 cấu hình × 3 frame:
 
   {'score_thr': '0.1', 'min_points': '0'}  → chi phí 32.5
   
@@ -54,21 +54,31 @@ Ghi **trước** khi chạy `scripts/pp_sweep.py`, rồi commit và push ngay (l
   
   {'score_thr': '0.5', 'min_points': '10'}  → chi phí 30.3
 
-Top 10 (ghi đủ ở d14_2A202603336\sweep.csv):
+- Top 10 (ghi đủ ở d14_2A202603336\sweep.csv):
+
     30.30  xóa  36 thêm  11 sửa  17  {'score_thr': '0.3', 'min_points': '0'}
+  
     30.30  xóa  16 thêm  20 sửa  11  {'score_thr': '0.5', 'min_points': '0'}
+  
     30.30  xóa  16 thêm  20 sửa  11  {'score_thr': '0.5', 'min_points': '5'}
+  
     30.30  xóa  16 thêm  20 sửa  11  {'score_thr': '0.5', 'min_points': '10'}
+  
     30.70  xóa  34 thêm  12 sửa  17  {'score_thr': '0.3', 'min_points': '5'}
+  
     30.70  xóa  34 thêm  12 sửa  17  {'score_thr': '0.3', 'min_points': '10'}
+  
     31.10  xóa  27 thêm  17 sửa  12  {'score_thr': '0.4', 'min_points': '5'}
+  
     31.10  xóa  27 thêm  17 sửa  12  {'score_thr': '0.4', 'min_points': '10'}
+  
     31.40  xóa  28 thêm  17 sửa  12  {'score_thr': '0.4', 'min_points': '0'}
+  
     32.50  xóa  45 thêm  10 sửa  18  {'score_thr': '0.1', 'min_points': '0'}
     
-Cấu hình tốt nhất → d14_2A202603336\best_config.json
+- Cấu hình tốt nhất → d14_2A202603336\best_config.json
 
-Leave-one-out (chọn trên các frame còn lại, chấm trên frame bỏ ra):
+- Leave-one-out (chọn trên các frame còn lại, chấm trên frame bỏ ra):
 
   s01f00: cấu hình chọn {'score_thr': '0.3', 'min_points': '5'} → 14.2 (tốt nhất có thể 12.3)
   
@@ -76,7 +86,7 @@ Leave-one-out (chọn trên các frame còn lại, chấm trên frame bỏ ra):
   
   s03f11: cấu hình chọn {'score_thr': '0.3', 'min_points': '0'} → 9.5 (tốt nhất có thể 8.8)
 
-Cấu hình có ổn định trên từng frame không? Vì sao tôi vẫn chọn (hoặc không chọn) nó: Cấu hình ổn định nhưng tôi không chọn vì thừa nhiều box.
+- Cấu hình có ổn định trên từng frame không? Vì sao tôi vẫn chọn (hoặc không chọn) nó: Cấu hình ổn định nhưng tôi không chọn vì thừa nhiều box.
 
 ## 3. Trước/sau (bước 8)
 
